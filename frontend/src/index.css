@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-size: 100%;
+  }
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+  }
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 3px solid #0f766e;
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: #e9e5ff;
+    color: #111827;
+  }
+}
+
+@layer components {
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 80;
+    background: white;
+    color: #111827;
+    border-radius: 999px;
+    padding: 0.6rem 1rem;
+    font-weight: 600;
+  }
+  .skip-link:focus {
+    top: 1rem;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 min-h-11 font-semibold transition-colors disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply bg-navy text-white hover:bg-navy-soft;
+  }
+  .btn-accent {
+    @apply bg-teal-deep text-white hover:bg-teal-ink;
+  }
+  .btn-ghost {
+    @apply bg-white text-navy border border-slate-300 hover:border-navy;
+  }
+  .btn-danger {
+    @apply bg-rose-800 text-white hover:bg-rose-900;
+  }
+  .field {
+    @apply w-full min-h-12 rounded-2xl border border-slate-300 bg-white px-4 text-ink placeholder:text-slate-500;
+  }
+  .field-error {
+    @apply border-rose-700;
+  }
+  .card {
+    @apply bg-white rounded-card shadow-card;
+  }
+  .eyebrow {
+    @apply text-teal-ink font-semibold;
+  }
+}
+
+.route-path {
+  fill: none;
+  stroke: #13b8a6;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 10 12;
+  animation: route-dash 16s linear infinite;
+}
+.route-traveler {
+  offset-path: path("M48 190 C 150 190 170 78 270 78 C 370 78 390 168 500 132 C 560 116 590 96 610 96");
+  offset-distance: 0%;
+  animation: route-travel 9s linear infinite;
+}
+@keyframes route-dash {
+  to { stroke-dashoffset: -220; }
+}
+@keyframes route-travel {
+  to { offset-distance: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
